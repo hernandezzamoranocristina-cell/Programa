@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8" ?>
+
+<ContentPage
+    x:Class="CalculadoraUnimexN.Views.CalificacionesPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Title="Calificaciones"
+    BackgroundColor="#F4F6F9">
+
+    <ScrollView>
+
+        <VerticalStackLayout
+            Padding="20"
+            Spacing="15">
+
+            <Label
+                Text="Calculadora UNIMEX"
+                FontSize="24"
+                FontAttributes="Bold"
+                HorizontalOptions="Center"
+                TextColor="#1E3A5F"/>
+
+            <Picker
+                x:Name="MateriaPicker"
+                Title="Selecciona una materia"/>
+
+            <Entry
+                x:Name="Parcial1Entry"
+                Placeholder="Parcial 1"
+                Keyboard="Numeric"/>
+
+            <Entry
+                x:Name="Parcial2Entry"
+                Placeholder="Parcial 2"
+                Keyboard="Numeric"/>
+
+            <Entry
+                x:Name="AciertosEntry"
+                Placeholder="Aciertos del examen (0-30)"
+                Keyboard="Numeric"/>
+
+            <Button
+                x:Name="GuardarButton"
+                Text="CALCULAR Y GUARDAR"
+                BackgroundColor="#1E3A5F"
+                TextColor="White"
+                CornerRadius="10"
+                Clicked="OnGuardarClicked"/>
+
+            <Frame
+                Padding="15"
+                BorderColor="#D9DEE7"
+                BackgroundColor="White">
+
+                <VerticalStackLayout>
+
+                    <Label
+                        Text="Resultado"
+                        FontAttributes="Bold"
+                        FontSize="18"/>
+
+                    <Label
+                        x:Name="ResultadoLabel"
+                        Text="Aún no hay cálculo."/>
+
+                </VerticalStackLayout>
+
+            </Frame>
+
+        </VerticalStackLayout>
+
+    </ScrollView>
+
+</ContentPage>

@@ -1,0 +1,160 @@
+<?xml version="1.0" encoding="utf-8" ?>
+
+<ContentPage
+    x:Class="CalculadoraUnimexN.Views.MateriasPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Title="Materias"
+    BackgroundColor="#F4F6F9">
+
+    <Grid
+        Padding="20"
+        RowDefinitions="Auto,Auto,Auto,Auto,*"
+        RowSpacing="15">
+
+        <Label
+            Grid.Row="0"
+            Text="Mis Materias"
+            FontSize="24"
+            FontAttributes="Bold"
+            TextColor="#1E3A5F"
+            HorizontalOptions="Center" />
+
+        <Entry
+            Grid.Row="1"
+            x:Name="MateriaEntry"
+            Placeholder="Nombre de la materia"
+            TextColor="#101828"
+            PlaceholderColor="#98A2B3" />
+
+        <Picker
+            Grid.Row="2"
+            x:Name="CuatrimestrePicker"
+            Title="Selecciona el cuatrimestre"
+            TextColor="#101828"
+            TitleColor="#98A2B3">
+
+            <Picker.Items>
+                <x:String>1</x:String>
+                <x:String>2</x:String>
+                <x:String>3</x:String>
+                <x:String>4</x:String>
+                <x:String>5</x:String>
+                <x:String>6</x:String>
+                <x:String>7</x:String>
+                <x:String>8</x:String>
+                <x:String>9</x:String>
+            </Picker.Items>
+
+        </Picker>
+
+        <Button
+            Grid.Row="3"
+            x:Name="GuardarMateriaButton"
+            Text="AGREGAR MATERIA"
+            BackgroundColor="#1E3A5F"
+            TextColor="White"
+            CornerRadius="10"
+            Clicked="OnAgregarMateriaClicked" />
+
+        <CollectionView
+            Grid.Row="4"
+            x:Name="MateriasCollection"
+            EmptyView="Todavía no hay materias registradas.">
+
+            <CollectionView.ItemTemplate>
+
+                <DataTemplate>
+
+                    <Border
+                        Margin="0,5"
+                        Padding="15"
+                        BackgroundColor="White"
+                        Stroke="#D9DEE7"
+                        StrokeThickness="1">
+
+                        <Border.StrokeShape>
+                            <RoundRectangle
+                                CornerRadius="12" />
+                        </Border.StrokeShape>
+
+                        <VerticalStackLayout
+                            Spacing="8">
+
+                            <Label
+                                Text="{Binding NombreMateria}"
+                                FontSize="19"
+                                FontAttributes="Bold"
+                                TextColor="#101828" />
+
+                            <Label
+                                Text="{Binding Cuatrimestre,
+                                StringFormat='Cuatrimestre: {0}'}"
+                                FontSize="14"
+                                TextColor="#667085" />
+
+                            <BoxView
+                                HeightRequest="1"
+                                Margin="0,4"
+                                BackgroundColor="#EAECF0" />
+
+                            <VerticalStackLayout
+                                IsVisible="{Binding TieneCalificacion}"
+                                Spacing="4">
+
+                                <Label
+                                    Text="{Binding TextoCalificacion}"
+                                    FontSize="15"
+                                    FontAttributes="Bold"
+                                    TextColor="#1E3A5F" />
+
+                                <Label
+                                    Text="{Binding EstadoCalificacion}"
+                                    FontSize="15"
+                                    FontAttributes="Bold"
+                                    TextColor="#344054" />
+
+                            </VerticalStackLayout>
+
+                            <Label
+                                IsVisible="{Binding SinCalificacion}"
+                                Text="⚪ SIN CALIFICACIÓN"
+                                FontSize="15"
+                                FontAttributes="Bold"
+                                TextColor="#667085" />
+
+                            <HorizontalStackLayout
+                                Spacing="10"
+                                Margin="0,6,0,0">
+
+                                <Button
+                                    Text="EDITAR"
+                                    BackgroundColor="#D97706"
+                                    TextColor="White"
+                                    CornerRadius="8"
+                                    CommandParameter="{Binding .}"
+                                    Clicked="OnEditarMateriaClicked" />
+
+                                <Button
+                                    Text="ELIMINAR"
+                                    BackgroundColor="#B42318"
+                                    TextColor="White"
+                                    CornerRadius="8"
+                                    CommandParameter="{Binding .}"
+                                    Clicked="OnEliminarMateriaClicked" />
+
+                            </HorizontalStackLayout>
+
+                        </VerticalStackLayout>
+
+                    </Border>
+
+                </DataTemplate>
+
+            </CollectionView.ItemTemplate>
+
+        </CollectionView>
+
+    </Grid>
+
+</ContentPage>

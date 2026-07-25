@@ -1,0 +1,152 @@
+﻿@{
+    ViewData["Title"] = "Página principal";
+}
+
+<h1>Página principal de mi aplicación</h1>
+
+<p>
+    Bienvenido, @User.Identity?.Name
+</p>
+
+<hr />
+
+<h2>Verificación de seguridad</h2>
+
+<p id="pregunta">
+    Cargando reto...
+</p>
+
+<div id="captcha-container"></div>
+
+<br />
+
+<button id="btnValidar">
+    Validar selección
+</button>
+
+<p id="resultado"></p>
+
+<hr />
+
+<a asp-controller="Auth" asp-action="Logout">
+    Cerrar sesión
+</a>
+
+
+<script>
+
+    let imagenSeleccionada = null;
+
+
+    async function cargarCaptcha()
+    {
+        try
+        {
+            const respuesta = await fetch('/api/captcha');
+
+            const datos = await respuesta.json();
+
+
+            document.getElementById("pregunta").innerHTML =
+                datos.pregunta;
+
+
+            const contenedor =
+                document.getElementById("captcha-container");
+
+
+            contenedor.innerHTML = "";
+
+
+            datos.imagenes.forEach(imagen => {
+
+                const img = document.createElement("img");
+
+
+                img.src = imagen.url;
+
+                img.alt = imagen.nombre;
+
+                img.width = 120;
+
+                img.height = 120;
+
+                img.style.margin = "10px";
+
+                img.style.cursor = "pointer";
+
+                img.style.border = "2px solid transparent";
+
+                img.style.borderRadius = "10px";
+
+
+                img.onclick = function()
+                {
+
+                    imagenSeleccionada = imagen;
+
+
+                    document.querySelectorAll("#captcha-container img")
+                    .forEach(i => {
+
+                        i.style.border =
+                            "2px solid transparent";
+
+                    });
+
+
+                    img.style.border =
+                        "4px solid blue";
+
+                };
+
+
+                contenedor.appendChild(img);
+
+            });
+
+        }
+        catch(error)
+        {
+            document.getElementById("resultado").innerHTML =
+                "Error al cargar el captcha.";
+        }
+
+    }
+
+
+
+    document.getElementById("btnValidar")
+    .addEventListener("click", function()
+    {
+
+        if(imagenSeleccionada == null)
+        {
+            document.getElementById("resultado").innerHTML =
+                "Selecciona una imagen primero.";
+
+            return;
+        }
+
+
+
+        if(imagenSeleccionada.correcta)
+        {
+            document.getElementById("resultado").innerHTML =
+                "✔ Correcto, eres humano.";
+        }
+        else
+        {
+            document.getElementById("resultado").innerHTML =
+                "❌ Imagen incorrecta.";
+        }
+
+
+    });
+
+
+
+    cargarCaptcha();
+
+
+</script>

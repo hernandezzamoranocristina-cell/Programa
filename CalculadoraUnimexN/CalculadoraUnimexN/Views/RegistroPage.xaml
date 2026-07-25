@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="utf-8" ?>
+
+<ContentPage
+    x:Class="CalculadoraUnimexN.Views.RegistroPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Title="Crear cuenta"
+    BackgroundColor="#F4F6F9">
+
+    <ScrollView>
+        <VerticalStackLayout
+            Padding="25"
+            Spacing="16">
+
+            <Label
+                Text="CREAR CUENTA"
+                FontSize="28"
+                FontAttributes="Bold"
+                TextColor="#1E3A5F"
+                HorizontalTextAlignment="Center" />
+
+            <Label
+                Text="Completa tus datos para registrarte en Calculadora UNIMEX."
+                FontSize="15"
+                TextColor="#667085"
+                HorizontalTextAlignment="Center" />
+
+            <Border
+                Padding="22"
+                BackgroundColor="White"
+                Stroke="#D9DEE7"
+                StrokeThickness="1">
+
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="18" />
+                </Border.StrokeShape>
+
+                <VerticalStackLayout Spacing="14">
+
+                    <Label
+                        Text="Nombre"
+                        FontAttributes="Bold"
+                        TextColor="#344054" />
+
+                    <Entry
+                        x:Name="NombreEntry"
+                        Placeholder="Escribe tu nombre"
+                        TextColor="#101828"
+                        PlaceholderColor="#98A2B3" />
+
+                    <Label
+                        Text="Apellido paterno"
+                        FontAttributes="Bold"
+                        TextColor="#344054" />
+
+                    <Entry
+                        x:Name="ApellidoPaternoEntry"
+                        Placeholder="Escribe tu apellido paterno"
+                        TextColor="#101828"
+                        PlaceholderColor="#98A2B3" />
+
+                    <Label
+                        Text="Apellido materno"
+                        FontAttributes="Bold"
+                        TextColor="#344054" />
+
+                    <Entry
+                        x:Name="ApellidoMaternoEntry"
+                        Placeholder="Escribe tu apellido materno"
+                        TextColor="#101828"
+                        PlaceholderColor="#98A2B3" />
+
+                    <Label
+                        Text="Correo electrónico"
+                        FontAttributes="Bold"
+                        TextColor="#344054" />
+
+                    <Entry
+                        x:Name="CorreoEntry"
+                        Placeholder="ejemplo@correo.com"
+                        Keyboard="Email"
+                        TextColor="#101828"
+                        PlaceholderColor="#98A2B3" />
+
+                    <Label
+                        Text="Contraseña"
+                        FontAttributes="Bold"
+                        TextColor="#344054" />
+
+                    <Entry
+                        x:Name="ContrasenaEntry"
+                        Placeholder="Escribe una contraseña"
+                        IsPassword="True"
+                        TextColor="#101828"
+                        PlaceholderColor="#98A2B3" />
+
+                    <Label
+                        Text="Confirmar contraseña"
+                        FontAttributes="Bold"
+                        TextColor="#344054" />
+
+                    <Entry
+                        x:Name="ConfirmarContrasenaEntry"
+                        Placeholder="Confirma tu contraseña"
+                        IsPassword="True"
+                        TextColor="#101828"
+                        PlaceholderColor="#98A2B3" />
+
+                    <Button
+                        Text="REGISTRARME"
+                        HeightRequest="52"
+                        CornerRadius="12"
+                        BackgroundColor="#1E3A5F"
+                        TextColor="White"
+                        FontAttributes="Bold"
+                        Clicked="OnRegistrarmeClicked"/>
+
+                </VerticalStackLayout>
+            </Border>
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

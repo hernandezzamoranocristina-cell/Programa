@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8" ?>
+
+<ContentPage
+    x:Class="CalculadoraUnimexN.Views.LoginPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Title="Iniciar sesión"
+    BackgroundColor="#F4F6F9">
+
+    <ScrollView>
+        <VerticalStackLayout
+            Padding="30"
+            Spacing="20"
+            VerticalOptions="Center">
+
+            <Label
+                Text="CALCULADORA UNIMEX"
+                FontSize="28"
+                FontAttributes="Bold"
+                TextColor="#1E3A5F"
+                HorizontalTextAlignment="Center" />
+
+            <Label
+                Text="Inicia sesión para consultar tus materias y calcular tus calificaciones."
+                FontSize="15"
+                TextColor="#667085"
+                HorizontalTextAlignment="Center" />
+
+            <Border
+                Padding="22"
+                BackgroundColor="White"
+                Stroke="#D9DEE7"
+                StrokeThickness="1">
+
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="18" />
+                </Border.StrokeShape>
+
+                <VerticalStackLayout Spacing="16">
+
+                    <Label
+                        Text="Correo electrónico"
+                        FontAttributes="Bold"
+                        TextColor="#344054" />
+
+                    <Entry
+                        x:Name="CorreoEntry"
+                        Placeholder="ejemplo@correo.com"
+                        Keyboard="Email"
+                        TextColor="#101828"
+                        PlaceholderColor="#98A2B3" />
+
+                    <Label
+                        Text="Contraseña"
+                        FontAttributes="Bold"
+                        TextColor="#344054" />
+
+                    <Entry
+                        x:Name="ContrasenaEntry"
+                        Placeholder="Escribe tu contraseña"
+                        IsPassword="True"
+                        TextColor="#101828"
+                        PlaceholderColor="#98A2B3" />
+
+                    <Button
+                        Text="INICIAR SESIÓN"
+                        HeightRequest="52"
+                        CornerRadius="12"
+                        BackgroundColor="#1E3A5F"
+                        TextColor="White"
+                        FontAttributes="Bold"
+                        Clicked="OnIniciarSesionClicked" />
+
+                </VerticalStackLayout>
+            </Border>
+
+            <Label
+                Text="¿Todavía no tienes cuenta?"
+                TextColor="#667085"
+                HorizontalTextAlignment="Center" />
+
+            <Button
+                Text="CREAR CUENTA"
+                BackgroundColor="Transparent"
+                TextColor="#1E3A5F"
+                FontAttributes="Bold"
+                Clicked="OnCrearCuentaClicked" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>
