@@ -1,4 +1,8 @@
-﻿using Microsoft.Extensions.Logging;
+﻿// =====================================================
+// Autor: Cristina Hernandez Zamorano
+// Fecha: 30/07/2026
+// =====================================================
+using Microsoft.Extensions.Logging;
 
 namespace CalculadoraUnimexN
 {

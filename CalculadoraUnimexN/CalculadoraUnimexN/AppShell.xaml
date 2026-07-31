@@ -1,4 +1,8 @@
 <?xml version="1.0" encoding="UTF-8" ?>
+<!-- ===================================================== -->
+<!-- Autor: Cristina Hernandez Zamorano                     -->
+<!-- Fecha: 30/07/2026                                      -->
+<!-- ===================================================== -->
 
 <Shell
     x:Class="CalculadoraUnimexN.AppShell"

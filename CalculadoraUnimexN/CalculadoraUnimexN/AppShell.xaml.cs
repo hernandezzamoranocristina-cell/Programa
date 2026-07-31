@@ -1,4 +1,8 @@
-﻿using CalculadoraUnimexN.Views;
+﻿// =====================================================
+// Autor: Cristina Hernandez Zamorano
+// Fecha: 30/07/2026
+// =====================================================
+using CalculadoraUnimexN.Views;
 
 namespace CalculadoraUnimexN;
 public partial class AppShell : Shell
